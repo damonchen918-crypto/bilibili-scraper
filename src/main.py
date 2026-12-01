@@ -258,19 +258,24 @@ async def main():
             if cfg:
                 inp["_proxyUrl"] = await cfg.new_url()
 
+        errors = []
+
         async def emit(x):
-            await Actor.push_data(x)
-            if x.get("type") != "error":
-                try:
-                    res = await Actor.charge(event_name="result")
-                    if getattr(res, "event_charge_limit_reached", False):
-                        Actor.log.info("Max spend reached - stopping.")
-                        r.n = 10**9  # makes Runner.full() true
-                except Exception:
-                    pass
+            # Errors are not dataset items, so they are never charged (pricing = per dataset item).
+            if x.get("type") == "error":
+                errors.append(x)
+                r.n -= 1
+                Actor.log.warning(f"Skipped {x.get('input')}: {x.get('error')}")
+                return
+            res = await Actor.push_data(x)
+            if getattr(res, "event_charge_limit_reached", False):
+                Actor.log.info("Max total charge reached - stopping.")
+                r.n = 10**9  # makes Runner.full() true
         r = Runner(inp, emit)
         await r.run()
-        Actor.log.info(f"Done, {r.n} items")
+        if errors:
+            await Actor.set_value("ERRORS", errors)
+        Actor.log.info(f"Done. Errors: {len(errors)}")
 
 
 if __name__ == "__main__":

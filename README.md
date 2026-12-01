@@ -59,7 +59,7 @@ Typical uses: Chinese market & trend research, brand / KOL (UP主) discovery, co
 
 ## Pricing
 
-Pay per result: **$4 per 1,000 results** (every dataset item except errors). Set `maxItems` to cap the cost of a run. Failed lookups are free.
+Pay per result: **$4 per 1,000 results** (every dataset item). Invalid inputs are skipped, logged and saved to the `ERRORS` key - never charged. Set `maxItems` to cap the cost of a run. Failed lookups are free.
 
 ## Honest limitations
 
