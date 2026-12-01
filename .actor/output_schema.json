@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Bilibili Scraper output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All scraped items (videos, search results, danmaku, comments, creators, popular & ranking).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

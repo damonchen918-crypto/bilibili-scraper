@@ -1,0 +1,31 @@
+{
+  "actorSpecification": 1,
+  "title": "Bilibili items",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["type", "title", "url", "author", "views", "likes", "coins", "favorites", "comments", "danmakuCount", "publishedAt", "text", "name", "followers"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {"label": "Type"},
+          "title": {"label": "Title"},
+          "url": {"label": "URL", "format": "link"},
+          "author": {"label": "Author", "format": "object"},
+          "views": {"label": "Views", "format": "number"},
+          "likes": {"label": "Likes", "format": "number"},
+          "coins": {"label": "Coins", "format": "number"},
+          "favorites": {"label": "Favorites", "format": "number"},
+          "comments": {"label": "Comments", "format": "number"},
+          "danmakuCount": {"label": "Danmaku", "format": "number"},
+          "publishedAt": {"label": "Published", "format": "date"},
+          "text": {"label": "Text (comment / danmaku)"},
+          "name": {"label": "Creator"},
+          "followers": {"label": "Followers", "format": "number"}
+        }
+      }
+    }
+  }
+}

@@ -6,5 +6,8 @@
   "version": "0.1",
   "input": "./input_schema.json",
   "dockerfile": "../Dockerfile",
-  "storages": {"dataset": {"actorSpecification": 1, "title": "Bilibili items", "views": {}}}
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json"
 }
