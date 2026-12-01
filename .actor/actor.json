@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "bilibili-scraper",
+  "title": "Bilibili Scraper (B站) - Videos, Danmaku, Creators, Trending",
+  "description": "Scrape Bilibili (哔哩哔哩) without login: keyword search, video details & stats, tags, danmaku (弹幕), creator (UP主) profiles and uploads, popular & ranking boards. Clean English JSON.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {"dataset": {"actorSpecification": 1, "title": "Bilibili items", "views": {}}}
+}
