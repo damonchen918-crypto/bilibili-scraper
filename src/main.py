@@ -104,7 +104,7 @@ class Runner:
     def __init__(self, inp, emit):
         self.i = inp
         self.emit = emit
-        self.b = Bili(proxy=inp.get("_proxyUrl"), delay=float(inp.get("requestDelaySec", 0.6)))
+        self.b = Bili(proxy=inp.get("_proxyUrl"), delay=int(inp.get("requestDelayMs", 600)) / 1000)
         self.n = 0
 
     def full(self):

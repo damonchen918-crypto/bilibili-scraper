@@ -3,24 +3,153 @@
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "searchKeywords": {"title": "Search keywords", "type": "array", "editor": "stringList", "description": "Keywords to search videos for (Chinese or English).", "prefill": ["机器学习"]},
-    "maxResultsPerKeyword": {"title": "Max results per keyword", "type": "integer", "default": 50, "minimum": 1, "maximum": 1000},
-    "searchSort": {"title": "Search sort", "type": "string", "editor": "select", "default": "totalrank", "enum": ["totalrank", "click", "pubdate", "dm", "stow"], "enumTitles": ["Relevance", "Most viewed", "Newest", "Most danmaku", "Most favorited"]},
-    "searchFetchDetails": {"title": "Fetch full details for search results", "type": "boolean", "default": false, "description": "Also fetch full stats (coins, shares...) and tags for each search hit. Slower."},
-    "videoUrls": {"title": "Video URLs or BV ids", "type": "array", "editor": "stringList", "description": "e.g. https://www.bilibili.com/video/BV1rpWjevEip or BV1rpWjevEip"},
-    "includeTags": {"title": "Include video tags", "type": "boolean", "default": true},
-    "includeDanmaku": {"title": "Include danmaku (bullet comments)", "type": "boolean", "default": false},
-    "maxDanmakuPerVideo": {"title": "Max danmaku per video", "type": "integer", "default": 500, "minimum": 1, "maximum": 3000},
-    "includeComments": {"title": "Include top comments", "type": "boolean", "default": false, "description": "Bilibili shows only the top ~3 comments to logged-out visitors, so this returns at most ~3 hot comments per video."},
-    "maxCommentsPerVideo": {"title": "Max comments per video", "type": "integer", "default": 3, "minimum": 1, "maximum": 20},
-    "userUrls": {"title": "Creator (UP主) space URLs or mids", "type": "array", "editor": "stringList", "description": "e.g. https://space.bilibili.com/946974 or 946974"},
-    "maxVideosPerUser": {"title": "Max uploads per creator", "type": "integer", "default": 30, "minimum": 0, "maximum": 1000},
-    "popular": {"title": "Scrape Popular board (综合热门)", "type": "boolean", "default": false},
-    "maxPopular": {"title": "Max popular videos", "type": "integer", "default": 100, "minimum": 1, "maximum": 500},
-    "ranking": {"title": "Scrape Ranking board (排行榜, top 100)", "type": "boolean", "default": false},
-    "rankingCategoryId": {"title": "Ranking category id", "type": "integer", "default": 0, "description": "0 = all. Other ids follow Bilibili's ranking categories."},
-    "maxItems": {"title": "Max items in total", "type": "integer", "default": 1000, "minimum": 1, "description": "Hard cap on results (and cost) for the whole run."},
-    "requestDelaySec": {"title": "Delay between requests (s)", "type": "number", "default": 0.6, "minimum": 0.2},
-    "proxyConfiguration": {"title": "Proxy", "type": "object", "editor": "proxy", "description": "Optional. Datacenter works in most cases; switch to residential if you see rate-limit errors.", "prefill": {"useApifyProxy": true}}
+    "searchKeywords": {
+      "title": "Search keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Keywords to search videos for (Chinese or English).",
+      "prefill": [
+        "机器学习"
+      ]
+    },
+    "maxResultsPerKeyword": {
+      "title": "Max results per keyword",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "How many search results to return for each keyword (Bilibili allows up to 1,000)."
+    },
+    "searchSort": {
+      "title": "Search sort",
+      "type": "string",
+      "editor": "select",
+      "default": "totalrank",
+      "enum": [
+        "totalrank",
+        "click",
+        "pubdate",
+        "dm",
+        "stow"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Most viewed",
+        "Newest",
+        "Most danmaku",
+        "Most favorited"
+      ],
+      "description": "Order of search results."
+    },
+    "searchFetchDetails": {
+      "title": "Fetch full details for search results",
+      "type": "boolean",
+      "default": false,
+      "description": "Also fetch full stats (coins, shares...) and tags for each search hit. Slower."
+    },
+    "videoUrls": {
+      "title": "Video URLs or BV ids",
+      "type": "array",
+      "editor": "stringList",
+      "description": "e.g. https://www.bilibili.com/video/BV1rpWjevEip or BV1rpWjevEip"
+    },
+    "includeTags": {
+      "title": "Include video tags",
+      "type": "boolean",
+      "default": true,
+      "description": "Add the video's tags to each video item."
+    },
+    "includeDanmaku": {
+      "title": "Include danmaku (bullet comments)",
+      "type": "boolean",
+      "default": false,
+      "description": "Also return danmaku (bullet comments) for each video from 'Video URLs'."
+    },
+    "maxDanmakuPerVideo": {
+      "title": "Max danmaku per video",
+      "type": "integer",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 3000,
+      "description": "Maximum number of danmaku returned per video."
+    },
+    "includeComments": {
+      "title": "Include top comments",
+      "type": "boolean",
+      "default": false,
+      "description": "Bilibili shows only the top ~3 comments to logged-out visitors, so this returns at most ~3 hot comments per video."
+    },
+    "maxCommentsPerVideo": {
+      "title": "Max comments per video",
+      "type": "integer",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Max comments per video."
+    },
+    "userUrls": {
+      "title": "Creator (UP主) space URLs or mids",
+      "type": "array",
+      "editor": "stringList",
+      "description": "e.g. https://space.bilibili.com/946974 or 946974"
+    },
+    "maxVideosPerUser": {
+      "title": "Max uploads per creator",
+      "type": "integer",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "How many latest uploads to return per creator (0 = profile only)."
+    },
+    "popular": {
+      "title": "Scrape Popular board (综合热门)",
+      "type": "boolean",
+      "default": false,
+      "description": "Return videos from the Popular board (综合热门)."
+    },
+    "maxPopular": {
+      "title": "Max popular videos",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 500,
+      "description": "How many videos to take from the Popular board."
+    },
+    "ranking": {
+      "title": "Scrape Ranking board (排行榜, top 100)",
+      "type": "boolean",
+      "default": false,
+      "description": "Return the Top-100 ranking board."
+    },
+    "rankingCategoryId": {
+      "title": "Ranking category id",
+      "type": "integer",
+      "default": 0,
+      "description": "0 = all. Other ids follow Bilibili's ranking categories."
+    },
+    "maxItems": {
+      "title": "Max items in total",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "description": "Hard cap on results (and cost) for the whole run."
+    },
+    "requestDelayMs": {
+      "title": "Delay between requests (ms)",
+      "type": "integer",
+      "default": 600,
+      "minimum": 200,
+      "maximum": 10000,
+      "description": "Pause between Bilibili requests. Increase if you see rate-limit errors."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "description": "Optional. Datacenter works in most cases; switch to residential if you see rate-limit errors.",
+      "prefill": {
+        "useApifyProxy": true
+      }
+    }
   }
 }

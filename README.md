@@ -66,7 +66,7 @@ Pay per result: **$4 per 1,000 results** (every dataset item except errors). Set
 - **Comments:** Bilibili shows only the top ~3 comments to logged-out visitors, so `includeComments` returns at most ~3 hot comments per video. We don't ask for your account cookies.
 - **Subtitles** require login and are not included.
 - Search returns at most 1,000 results per keyword (Bilibili's own limit: 50 pages × 20).
-- If you hit rate limits, increase `requestDelaySec` or use residential proxy.
+- If you hit rate limits, increase `requestDelayMs` or use residential proxy.
 
 ## Notes
 
