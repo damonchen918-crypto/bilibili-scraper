@@ -10,6 +10,9 @@
       "description": "Keywords to search videos for (Chinese or English).",
       "prefill": [
         "机器学习"
+      ],
+      "default": [
+        "机器学习"
       ]
     },
     "maxResultsPerKeyword": {
@@ -18,7 +21,8 @@
       "default": 50,
       "minimum": 1,
       "maximum": 1000,
-      "description": "How many search results to return for each keyword (Bilibili allows up to 1,000)."
+      "description": "How many search results to return for each keyword (Bilibili allows up to 1,000).",
+      "prefill": 20
     },
     "searchSort": {
       "title": "Search sort",

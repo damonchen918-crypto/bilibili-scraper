@@ -163,6 +163,9 @@ class Runner:
 
     async def run(self):
         i = self.i
+        if not any(i.get(k) for k in ("searchKeywords", "videoUrls", "userUrls", "popular", "ranking")):
+            # Empty input (e.g. Apify Store health check): return a small sample instead of nothing.
+            i["popular"], i["maxPopular"] = True, min(int(i.get("maxPopular", 20)), 20)
         for kw in i.get("searchKeywords") or []:
             got, page = 0, 1
             lim = int(i.get("maxResultsPerKeyword", 50))
